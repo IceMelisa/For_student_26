@@ -28,3 +28,18 @@ def home():
     return render_template("index.html", answer = answer)
    
 app.run(debug=True)
+
+
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
+print("У ВАС ЭТО ЕСТЬ ?")
