@@ -1,24 +1,212 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Student AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101116;
+            color: white;
+        }
+
+        header {
+            background: #191b24;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30323d;
+        }
+
+        header h2 {
+            margin: 0;
+            color: #a99aff;
+        }
+
+        .online {
+            color: #73dba2;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 38px;
+            color: #a99aff;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1c1e29;
+            border: 1px solid #30323d;
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #a99aff;
+            transform: translateY(-3px);
+        }
+
+        form {
+            display: flex;
+            gap: 12px;
+            background: #1c1e29;
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid #30323d;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 16px;
+            padding: 12px;
+        }
+
+        button {
+            background: #7660ed;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px 22px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #927fff;
+        }
+
+        .answer {
+            margin-top: 25px;
+            background: #1c1e29;
+            padding: 25px;
+            border-radius: 18px;
+            border-left: 4px solid #7660ed;
+            line-height: 1.7;
+        }
+
+        .answer h3 {
+            color: #a99aff;
+            margin-top: 0;
+        }
+
+        .answer p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+
+            form {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Наш ГПТ</h1>
-    <form method="POST" action="/">
 
-        <input type="text" name="quest">
-        <button type="submit">Отправить</button>
+    <header>
+        <h2>Student AI</h2>
+        <span class="online">Powered by Groq</span>
+    </header>
 
+    <div class="container">
 
-    </form>
+        <h1>Чем могу помочь?</h1>
 
+        <p class="subtitle">
+            Твой персональный AI-ассистент
+        </p>
 
-        <h2>Ответ нейросети</h2>
-        <p> {{answer}} </p>
+        <div class="cards">
+            <div class="card">Программирование</div>
+            <div class="card">Изучение языков</div>
+            <div class="card">Генерация идей</div>
+            <div class="card">Помощь в обучении</div>
+        </div>
 
+        <form method="POST" action="/">
+
+            <input
+                type="text"
+                name="quest"
+                placeholder="Введите ваш вопрос..."
+                required
+            >
+
+            <button type="submit">
+                Отправить
+            </button>
+
+        </form>
+
+        {% if answer %}
+
+        <div class="answer">
+            <h3>Student AI</h3>
+            <p>{{ answer }}</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer>
+        Student AI | Python + Flask + Groq
+    </footer>
 
 </body>
 </html>
