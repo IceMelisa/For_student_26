@@ -77,22 +77,48 @@
 
         form {
             display: flex;
-            gap: 12px;
+            flex-direction: column;
+            gap: 15px;
             background: #1c1e29;
-            padding: 15px;
+            padding: 20px;
             border-radius: 18px;
             border: 1px solid #30323d;
+        }
+
+        label {
+            color: #a99aff;
+            font-size: 14px;
+        }
+
+        select {
+            background: #30323d;
+            color: white;
+            border: 1px solid #7660ed;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
         }
 
         input {
             flex: 1;
             min-width: 0;
-            background: transparent;
-            border: none;
+            background: #101116;
+            border: 1px solid #30323d;
+            border-radius: 12px;
             outline: none;
             color: white;
             font-size: 16px;
-            padding: 12px;
+            padding: 15px;
+        }
+
+        input:focus {
+            border-color: #a99aff;
         }
 
         button {
@@ -108,6 +134,12 @@
 
         button:hover {
             background: #927fff;
+        }
+
+        .mode-info {
+            color: #a99aff;
+            font-size: 14px;
+            margin: 15px 0;
         }
 
         .answer {
@@ -145,7 +177,7 @@
                 margin: 20px auto;
             }
 
-            form {
+            .input-row {
                 flex-direction: column;
             }
 
@@ -172,26 +204,57 @@
         </p>
 
         <div class="cards">
-            <div class="card">Программирование</div>
-            <div class="card">Изучение языков</div>
-            <div class="card">Генерация идей</div>
-            <div class="card">Помощь в обучении</div>
+            <div class="card">💻 Программирование</div>
+            <div class="card">🌍 Изучение языков</div>
+            <div class="card">💡 Генерация идей</div>
+            <div class="card">📚 Помощь в обучении</div>
         </div>
 
         <form method="POST" action="/">
 
-            <input
-                type="text"
-                name="quest"
-                placeholder="Введите ваш вопрос..."
-                required
-            >
+            <label for="mode">
+                Уровень рассуждения
+            </label>
 
-            <button type="submit">
-                Отправить
-            </button>
+            <select name="mode" id="mode">
+
+                <option value="low"
+                    {% if mode == "low" %}selected{% endif %}>
+                    Low — быстрый
+                </option>
+
+                <option value="medium"
+                    {% if mode == "medium" %}selected{% endif %}>
+                    Medium — сбалансированный
+                </option>
+
+                <option value="high"
+                    {% if mode == "high" %}selected{% endif %}>
+                    High — глубокий
+                </option>
+
+            </select>
+
+            <div class="input-row">
+
+                <input
+                    type="text"
+                    name="quest"
+                    placeholder="Введите ваш вопрос..."
+                    required
+                >
+
+                <button type="submit">
+                    Отправить
+                </button>
+
+            </div>
 
         </form>
+
+        <p class="mode-info">
+            Текущий режим: {{ mode }}
+        </p>
 
         {% if answer %}
 
