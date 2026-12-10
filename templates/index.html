@@ -203,14 +203,28 @@
             Твой персональный AI-ассистент
         </p>
 
-        <div class="cards">
-            <div class="card">💻 Программирование</div>
-            <div class="card">🌍 Изучение языков</div>
-            <div class="card">💡 Генерация идей</div>
-            <div class="card">📚 Помощь в обучении</div>
-        </div>
+        
 
         <form method="POST" action="/">
+            <div class="cards">
+                    <label  class="card"> Программирование
+        <input type="radio" placeholder="Программирование" name="role" value="programming">
+                    </label>
+                    <label class="card">🌍 Изучение языков
+                                    <input type="radio" placeholder="Изучение языков" name="role" value="language">
+                    </label>
+                    <label class="card">💡 Генерация идей
+                        <input type="radio" placeholder="Генерация идей" name="role" value="idea">
+                    </label>
+                    
+                <label class="card">📚 Помощь в обучении
+                        <input type="radio" placeholder="Помощь в обучении" name="role" value="teacher">
+                </label>
+           
+            </div>
+
+
+
 
             <label for="mode">
                 Уровень рассуждения

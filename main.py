@@ -21,7 +21,22 @@ def home():
 
         text = request.form.get("quest")
         mode = request.form.get("mode", "low")
+        role = request.form.get("role") # берем значение из html
 
+
+        if role == 'programming':
+            context = 'Ты сейчас в роли профессионального программиста '
+        elif role == "language":
+            context = 'Ты сейчас у нас в роли профессионального профессора языков '
+        elif role == "idea":
+            context = 'Ты сейчас у нас в роли профессионального креатора идей '
+        elif role == "teacher":
+            context = 'Ты сейчас у нас в роли профессионального профссора всего земного шара '
+        else:
+            print("Сделай глубокий анализ перед отправкой сообщения ")
+
+        promt = context  + text
+        
         if mode not in ["low", "medium", "high"]:
             mode = "low"
 
@@ -30,11 +45,11 @@ def home():
         response = client.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[
-                {"role": "user", "content": text}
+                {"role": "user", "content": promt}
             ],
             reasoning_effort=mode
         )
-
+        print(promt)
         answer = response.choices[0].message.content
 
     return render_template(
